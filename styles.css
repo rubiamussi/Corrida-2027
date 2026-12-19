@@ -1,0 +1,494 @@
+/* De volta à corrida — página pública do plano 2027.
+   Identidade "amanhecer de corrida": marfim quente, tinta azul-marinho,
+   coral queimado, âmbar, verde-azulado petróleo e rosa empoeirado.
+   Círculos grandes e chapados cortados pelas bordas (eco do Ócio Culto,
+   em versão mais viva), clássico e limpo, sem neon nem floral.
+   Sem dependências externas. */
+
+:root {
+  --fundo: #fbf3e7;
+  --papel: #fffaf2;
+  --tinta: #17263b;
+  --tinta-suave: #45536a;
+  --coral: #d95f43;
+  --coral-escuro: #b5442c;
+  --coral-claro: #e8836b;
+  --coral-suave: #fbe3da;
+  --ambar: #e0a32e;
+  --ambar-escuro: #94650f;
+  --ambar-claro: #eec25e;
+  --ambar-suave: #f7e8c3;
+  --petroleo: #177e7a;
+  --petroleo-escuro: #0f5f5c;
+  --petroleo-claro: #5fa8a0;
+  --petroleo-suave: #d9ece8;
+  --rosa: #d98a94;
+  --rosa-escuro: #a04a58;
+  --rosa-claro: #e3a7ad;
+  --rosa-suave: #f6e0e2;
+  --linha: #e7d9c6;
+  --serifa: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--ambar-claro);
+  color: var(--tinta);
+}
+
+.pular {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--tinta);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 0.5rem 0;
+  z-index: 10;
+}
+
+.pular:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--petroleo);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+main,
+.rodape {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  text-align: center;
+  padding-top: 3.6rem;
+  padding-bottom: 3rem;
+}
+
+.hero > *:not(.circulo) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Círculos grandes e chapados, cortados pelas bordas da tela. */
+.circulo {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.circulo-ambar {
+  width: 15rem;
+  height: 15rem;
+  background: var(--ambar-claro);
+  top: -8.5rem;
+  left: -7rem;
+}
+
+.circulo-coral {
+  width: 17rem;
+  height: 17rem;
+  background: var(--coral-claro);
+  top: -10rem;
+  right: -8rem;
+}
+
+.circulo-petroleo {
+  width: 10rem;
+  height: 10rem;
+  background: var(--petroleo-claro);
+  bottom: -3.6rem;
+  left: -5rem;
+}
+
+.circulo-rosa {
+  width: 12rem;
+  height: 12rem;
+  background: var(--rosa-claro);
+  bottom: -4.6rem;
+  right: -5.5rem;
+}
+
+.trilha {
+  width: min(19rem, 80%);
+  height: auto;
+  display: block;
+  margin: 0 auto 1.4rem;
+}
+
+.selo {
+  margin: 0 0 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--coral-escuro);
+}
+
+h1 {
+  font-family: var(--serifa);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 11vw, 4.2rem);
+  line-height: 1.08;
+  margin: 0 0 1.1rem;
+  color: var(--tinta);
+}
+
+.tagline {
+  max-width: 30rem;
+  margin: 0 auto 1.2rem;
+  color: var(--tinta-suave);
+  font-size: 1.13rem;
+}
+
+.tagline strong:first-of-type {
+  color: var(--coral-escuro);
+}
+
+.tagline strong:last-of-type {
+  color: var(--petroleo-escuro);
+}
+
+.frase {
+  font-family: var(--serifa);
+  font-style: italic;
+  color: var(--petroleo-escuro);
+  margin: 0 0 1.6rem;
+}
+
+.contagem {
+  display: inline-block;
+  margin: 0;
+  background: var(--coral-escuro);
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  box-shadow: 0.35rem 0.35rem 0 var(--ambar-claro);
+}
+
+/* Seções */
+
+.secao {
+  position: relative;
+  padding: 2.2rem 0;
+  border-top: 1px solid var(--linha);
+}
+
+h2 {
+  font-family: var(--serifa);
+  font-weight: 600;
+  font-size: 1.85rem;
+  margin: 0 0 1.2rem;
+  color: var(--tinta);
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 4.2rem;
+  height: 4px;
+  margin-top: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--coral) 0 38%,
+    var(--ambar) 38% 68%,
+    var(--petroleo) 68% 100%
+  );
+}
+
+.secao p {
+  margin: 0 0 1rem;
+  color: var(--tinta-suave);
+}
+
+.secao p strong {
+  color: var(--tinta);
+}
+
+/* Metas */
+
+.metas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.meta {
+  position: relative;
+  overflow: hidden;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 0.9rem;
+  padding: 1.3rem 1.4rem;
+}
+
+/* Círculo chapado cortado pelo canto do card. */
+.meta::after {
+  content: "";
+  position: absolute;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  top: -4.2rem;
+  right: -3.2rem;
+}
+
+.meta:nth-child(1) {
+  border-left: 6px solid var(--coral);
+  background: linear-gradient(160deg, var(--coral-suave), var(--papel) 62%);
+}
+
+.meta:nth-child(1)::after {
+  background: var(--ambar-claro);
+}
+
+.meta:nth-child(2) {
+  border-left: 6px solid var(--petroleo);
+  background: linear-gradient(160deg, var(--petroleo-suave), var(--papel) 62%);
+}
+
+.meta:nth-child(2)::after {
+  background: var(--rosa-claro);
+}
+
+.meta-data {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.meta:nth-child(1) .meta-data {
+  color: var(--coral-escuro);
+}
+
+.meta:nth-child(2) .meta-data {
+  color: var(--petroleo-escuro);
+}
+
+.meta-distancia {
+  position: relative;
+  z-index: 1;
+  font-family: var(--serifa);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 0.4rem;
+}
+
+.meta:nth-child(1) .meta-distancia {
+  color: var(--coral-escuro);
+}
+
+.meta:nth-child(2) .meta-distancia {
+  color: var(--petroleo-escuro);
+}
+
+.meta-detalhe {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+/* Semana tipo */
+
+.semana {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.semana li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 0.7rem;
+  padding: 0.65rem 1rem;
+}
+
+/* Chip colorido do dia da semana. */
+.semana .dia {
+  font-family: var(--serifa);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  text-align: center;
+  min-width: 3.1rem;
+  padding: 0.18rem 0.4rem;
+  border-radius: 999px;
+  color: var(--tinta);
+  background: var(--ambar-suave);
+}
+
+.semana li:nth-child(1) .dia { background: var(--rosa-suave); color: var(--rosa-escuro); }
+.semana li:nth-child(2) .dia { background: var(--coral); color: #fff; }
+.semana li:nth-child(3) .dia { background: var(--ambar-suave); color: var(--ambar-escuro); }
+.semana li:nth-child(4) .dia { background: var(--petroleo); color: #fff; }
+.semana li:nth-child(5) .dia { background: #e4e7ec; color: var(--tinta-suave); }
+.semana li:nth-child(6) .dia { background: var(--tinta); color: var(--ambar-claro); }
+.semana li:nth-child(7) .dia { background: var(--rosa-suave); color: var(--rosa-escuro); }
+
+.semana .treino {
+  color: var(--tinta-suave);
+}
+
+.semana .dia-corrida {
+  border-color: var(--coral-claro);
+  background: #fdf0ea;
+}
+
+.semana .dia-corrida .treino {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.semana .dia-principal {
+  border: 1px solid var(--ambar);
+  border-left: 6px solid var(--coral);
+  background: linear-gradient(120deg, var(--ambar-suave), #fdf0ea 70%);
+}
+
+/* Primeira sessão */
+
+.sessao {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sessao li {
+  counter-increment: passo;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 0.7rem;
+  padding: 0.75rem 1.1rem;
+  color: var(--tinta-suave);
+}
+
+.sessao li::before {
+  content: counter(passo);
+  font-family: var(--serifa);
+  font-weight: 700;
+  color: #fff;
+  background: var(--coral-escuro);
+  border-radius: 50%;
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: 0 0 1.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  font-size: 0.92rem;
+}
+
+.sessao li:nth-child(2)::before {
+  background: var(--petroleo-escuro);
+}
+
+.sessao li:nth-child(3)::before {
+  background: var(--ambar-escuro);
+}
+
+.sessao strong {
+  color: var(--tinta);
+}
+
+/* Rodapé */
+
+.rodape {
+  text-align: center;
+  padding-top: 2rem;
+  padding-bottom: 2.6rem;
+  border-top: 1px solid var(--linha);
+}
+
+.rodape .frase {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--coral-escuro);
+}
+
+/* Desktop */
+
+@media (min-width: 44rem) {
+  .metas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .semana {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .semana li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .circulo-ambar {
+    width: 19rem;
+    height: 19rem;
+    top: -11rem;
+    left: -10rem;
+  }
+
+  .circulo-coral {
+    width: 21rem;
+    height: 21rem;
+    top: -12.5rem;
+    right: -11rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
